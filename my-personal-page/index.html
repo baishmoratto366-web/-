@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>覃鑫 · 个人名片</title>
+  <style>
+    /* ===== 基础样式 ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    /* ===== 日间模式（默认） ===== */
+    :root {
+      --bg-color: #fdfbfb;
+      --card-bg: #ffffff;
+      --text-primary: #1f1f1f;
+      --text-secondary: #666666;
+      --text-muted: #9a9a9a;
+      --accent: #dc3545;
+      --accent-light: rgba(220, 53, 69, 0.08);
+      --accent-border: rgba(220, 53, 69, 0.2);
+      --card-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+      --tag-bg: rgba(220, 53, 69, 0.06);
+      --tag-color: #b02a37;
+      --divider: #eeeeee;
+    }
+
+    /* ===== 夜间模式 ===== */
+    body.dark {
+      --bg-color: #141414;
+      --card-bg: #1e1e1e;
+      --text-primary: #f5f5f5;
+      --text-secondary: #b0b0b0;
+      --text-muted: #707070;
+      --accent: #ff4d5e;
+      --accent-light: rgba(255, 77, 94, 0.12);
+      --accent-border: rgba(255, 77, 94, 0.25);
+      --card-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      --tag-bg: rgba(255, 77, 94, 0.1);
+      --tag-color: #ff7885;
+      --divider: #2e2e2e;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+    }
+
+    /* ===== 卡片容器 ===== */
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--card-bg);
+      border-radius: 20px;
+      padding: 48px 36px 36px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--divider);
+      position: relative;
+      transition: background-color 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+    }
+
+    /* ===== 头像 ===== */
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      margin: 0 auto 28px;
+      background: linear-gradient(135deg, var(--accent), #ff7885);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      box-shadow: 0 6px 20px var(--accent-border);
+      transition: box-shadow 0.5s ease;
+    }
+
+    /* ===== 昵称 ===== */
+    .name {
+      text-align: center;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      transition: color 0.5s ease;
+    }
+
+    /* ===== 一句话介绍 ===== */
+    .intro {
+      text-align: center;
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      line-height: 1.6;
+      transition: color 0.5s ease;
+    }
+
+    /* ===== 分隔线 ===== */
+    .divider {
+      height: 1px;
+      background-color: var(--divider);
+      margin: 0 0 28px;
+      transition: background-color 0.5s ease;
+    }
+
+    /* ===== 兴趣区块 ===== */
+    .section-title {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+      transition: color 0.5s ease;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .tag {
+      padding: 8px 18px;
+      background-color: var(--tag-bg);
+      color: var(--tag-color);
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--accent-border);
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .tag:hover {
+      transform: translateY(-2px);
+    }
+
+    /* ===== 模式切换按钮 ===== */
+    .toggle-btn {
+      width: 100%;
+      padding: 13px 24px;
+      border: none;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      background-color: var(--accent);
+      color: #ffffff;
+      letter-spacing: 1px;
+      transition: background-color 0.4s ease, transform 0.2s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 14px var(--accent-border);
+      font-family: inherit;
+    }
+
+    .toggle-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px var(--accent-border);
+    }
+
+    .toggle-btn:active {
+      transform: translateY(0);
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 480px) {
+      body {
+        padding: 24px 16px;
+      }
+
+      .card {
+        padding: 36px 24px 28px;
+        border-radius: 16px;
+      }
+
+      .avatar {
+        width: 72px;
+        height: 72px;
+        font-size: 28px;
+        margin-bottom: 22px;
+      }
+
+      .name {
+        font-size: 26px;
+      }
+
+      .intro {
+        font-size: 14px;
+        margin-bottom: 24px;
+      }
+
+      .divider {
+        margin-bottom: 22px;
+      }
+
+      .tags {
+        margin-bottom: 28px;
+      }
+
+      .tag {
+        font-size: 13px;
+        padding: 7px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="avatar">覃</div>
+    <h1 class="name">覃鑫</h1>
+    <p class="intro">一个善于思考的人</p>
+
+    <div class="divider"></div>
+
+    <div class="section-title">兴趣爱好</div>
+    <div class="tags">
+      <span class="tag">🎮 打游戏</span>
+      <span class="tag">📖 看书</span>
+      <span class="tag">🏀 篮球</span>
+    </div>
+
+    <button id="toggleBtn" class="toggle-btn" type="button">切换为夜间模式</button>
+  </div>
+
+  <script>
+    (function () {
+      const body = document.body;
+      const btn = document.getElementById('toggleBtn');
+
+      function updateButtonText() {
+        const isDark = body.classList.contains('dark');
+        btn.textContent = isDark ? '切换为日间模式' : '切换为夜间模式';
+      }
+
+      function toggleTheme() {
+        body.classList.toggle('dark');
+        updateButtonText();
+        try {
+          localStorage.setItem('card-theme', body.classList.contains('dark') ? 'dark' : 'light');
+        } catch (e) {}
+      }
+
+      // 读取上次保存的主题
+      try {
+        const saved = localStorage.getItem('card-theme');
+        if (saved === 'dark') {
+          body.classList.add('dark');
+        }
+      } catch (e) {}
+
+      updateButtonText();
+      btn.addEventListener('click', toggleTheme);
+    })();
+  </script>
+</body>
+</html>
